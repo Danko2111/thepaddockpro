@@ -11,6 +11,11 @@ export type Service = {
   metaDescription: string;
   /** Matches a folder name under /public/gallery */
   galleryCategory: string;
+  /**
+   * A photo for this service alone, used in place of the first image from its
+   * gallery folder. Keep it under /public/brand so it stays out of the gallery.
+   */
+  image?: { src: string; alt: string; position?: string };
   intro: string[];
   options: { name: string; detail: string }[];
   materials: string[];
@@ -79,6 +84,13 @@ export const services: Service[] = [
     metaDescription:
       "Self-healing paint protection film in partial front, full front, track and full-body coverage. Computer-cut patterns with wrapped edges to guard against stone chips and road rash.",
     galleryCategory: "ppf",
+    // The CTA band's photo. Unsplash licence (free commercial use, no
+    // attribution required); stock, so never in the gallery.
+    image: {
+      src: "/brand/cta-ppf-install.jpg",
+      alt: "Installer tucking clear paint protection film around the headlight of a grey Mercedes-Benz",
+      position: "60% 55%",
+    },
     intro: [
       "Paint protection film is a thick clear urethane laid over your paint to absorb stone chips, road rash and light scratching. Unlike a ceramic coating — which is a hard, microns-thin layer that helps with chemical etching and cleaning — PPF has real physical thickness and is the only product that actually stops a rock.",
       "Modern film has a self-healing topcoat: fine swirls and wash marks close up with heat from the sun or warm water. We cut patterns to your specific vehicle and, where the panel allows, wrap the film around the edge so there is no visible line collecting dirt at the panel border.",
@@ -177,6 +189,11 @@ export const services: Service[] = [
     metaDescription:
       "Chrome delete, roof and mirror wraps, racing stripes, badge overlays and custom cut decals. The detail work that changes a car's character without a full wrap.",
     galleryCategory: "decals",
+    image: {
+      src: "/brand/services/decals-accents-fender-install.jpg",
+      alt: "Gloved installer trimming orange vinyl around a front fender vent with a knife",
+      position: "center 40%",
+    },
     intro: [
       "Not every car needs a full colour change. Blacking out the window trim, wrapping the roof or reworking the badges can shift a car's character more than most owners expect, for a fraction of the cost and in a fraction of the time.",
       "These are the jobs where shortcuts show most clearly, because everything happens at the edges — around trim, into recesses, along a beltline your eye follows the length of the car. Same disassembly, same post-heat, same standard as a full wrap.",
@@ -278,6 +295,13 @@ export const services: Service[] = [
     metaDescription:
       "Professional ceramic coating over paint, PPF or vinyl wrap. Paint correction first, then a bonded SiO₂ layer that repels water, resists etching and makes the car far easier to keep clean.",
     galleryCategory: "ceramic-coating",
+    // Unsplash licence (free commercial use, no attribution required). Stock,
+    // not the shop's own work: fine for the service page, never in the gallery.
+    image: {
+      src: "/brand/services/ceramic-coating-polisher-headlight.jpg",
+      alt: "Dual-action polisher correcting the gloss black paint above an SUV's headlight before ceramic coating",
+      position: "30% 55%",
+    },
     intro: [
       "A ceramic coating is a liquid silica polymer that bonds to your clear coat and cures into a hard, slick, hydrophobic layer. Water beads and sheets off instead of sitting, road film has less to grip, and washing gets dramatically quicker — which matters more than it sounds, because most swirl marks in paint come from washing, not from driving.",
       "Be clear about what it is not. A coating is measured in microns and will not stop a stone chip; that is what film is for. What it does do is resist the chemical attacks that actually mark paint on the coast — bird droppings, tree sap, road salt, industrial fallout and hard-water spotting — and hold a gloss level that wax cannot maintain past a couple of months.",

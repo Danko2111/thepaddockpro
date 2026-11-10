@@ -58,9 +58,15 @@ export function SiteHeader() {
               priority
               className="h-9 w-9 object-contain"
             />
-            <span className="text-[0.95rem] font-bold uppercase leading-none tracking-[0.04em] text-chalk">
-              Paddock&nbsp;Pro
-            </span>
+            <Image
+              src="/brand/wordmark.png"
+              alt=""
+              width={921}
+              height={125}
+              priority
+              sizes="240px"
+              className="h-7 w-auto sm:h-8"
+            />
           </Link>
 
           {/* Desktop nav */}

@@ -37,7 +37,6 @@ export function PageHero({
             fill
             priority
             sizes="100vw"
-            quality={80}
             placeholder={image.blurDataURL ? "blur" : "empty"}
             blurDataURL={image.blurDataURL}
             className="-z-20 object-cover"

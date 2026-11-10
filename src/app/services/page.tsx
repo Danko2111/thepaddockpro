@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/container";
 import { CtaBand } from "@/components/cta-band";
 import { services } from "@/config/services";
 import { site } from "@/config/site";
-import { imagesByCategory } from "@/lib/gallery";
+import { serviceImage } from "@/lib/gallery";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 
@@ -36,7 +36,7 @@ export default function ServicesPage() {
         <Container>
           <ul className="space-y-20 sm:space-y-28">
             {services.map((service, i) => {
-              const image = imagesByCategory(service.galleryCategory)[0] ?? null;
+              const image = serviceImage(service);
               const flip = i % 2 === 1;
 
               return (
@@ -50,9 +50,10 @@ export default function ServicesPage() {
                             alt={image.alt}
                             fill
                             sizes="(max-width: 1024px) 100vw, 50vw"
-                            placeholder="blur"
+                            placeholder={image.blurDataURL ? "blur" : "empty"}
                             blurDataURL={image.blurDataURL}
                             className="object-cover"
+                            style={{ objectPosition: image.position }}
                           />
                         </div>
                       ) : (

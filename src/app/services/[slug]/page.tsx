@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { ServicePlate } from "@/components/service-plate";
 import { ScopeSelector } from "@/components/scope-selector";
 import { services, serviceBySlug } from "@/config/services";
-import { imagesByCategory } from "@/lib/gallery";
+import { imagesByCategory, serviceImage } from "@/lib/gallery";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
@@ -35,6 +35,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const images = imagesByCategory(service.galleryCategory);
+  const hero = serviceImage(service);
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   const trail = [
@@ -49,8 +50,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         breadcrumbs={trail}
         title={service.name}
         lede={service.tagline}
-        image={images[0] ?? { src: "/brand/hero-shop-lineup.jpg" }}
-        imagePosition="center 65%"
+        image={hero ?? { src: "/brand/hero-shop-lineup.jpg" }}
+        imagePosition={hero?.position ?? "center 65%"}
       >
         <dl className="mt-12 grid gap-x-10 gap-y-6 border-t border-white/15 pt-8 grid-cols-2 lg:grid-cols-4">
           {service.spec.map((row) => (

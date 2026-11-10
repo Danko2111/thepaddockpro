@@ -36,6 +36,14 @@ export const site = {
   quoteInbox: "info@paddockpro.ca", // ⛔ TODO where quote requests should land
   fromEmail: "Paddock Pro <quotes@paddockpro.ca>", // ⛔ TODO must be on the Resend-verified domain
 
+  /**
+   * Cloudflare Turnstile site key for the quote form. Public by design (it is
+   * sent to every visitor); the matching secret is TURNSTILE_SECRET in the
+   * environment. The widget's hostname list in the Cloudflare dashboard must
+   * include the production domain, and localhost for development.
+   */
+  turnstileSiteKey: "0x4AAAAAAFhgec-Uh_pDWMWq",
+
   // ── Location ───────────────────────────────────────────────────────────────
   address: {
     street: "20630 Mufford Cres",

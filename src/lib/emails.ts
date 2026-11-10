@@ -38,6 +38,35 @@ function row(label: string, value: string) {
   </tr>`;
 }
 
+/** Alias of the shop notification template in the Resend dashboard. Must be published. */
+export const SHOP_TEMPLATE = "quote-request-notification";
+
+/**
+ * Variables for the Resend shop template. Its placeholders use triple braces,
+ * which insert raw HTML, so every customer-supplied value is escaped here.
+ * Blank optional fields get a dash rather than relying on dashboard fallbacks.
+ */
+export function shopTemplateVariables(data: QuoteInput, photoCount = 0) {
+  const or = (value: string) => (value ? esc(value) : "—");
+  return {
+    CUSTOMER_NAME: esc(data.name),
+    CUSTOMER_EMAIL: esc(data.email),
+    CUSTOMER_PHONE: or(data.phone),
+    COMPANY: or(data.company),
+    SERVICES: data.services.map((s) => esc(serviceLabel(s))).join(", "),
+    VEHICLE: esc(data.vehicle),
+    VEHICLE_COUNT: String(data.vehicleCount),
+    PHOTOS: photoCount ? `${photoCount} attached` : "None sent",
+    REFERRAL: or(data.referral),
+    MESSAGE: esc(data.message),
+    SUBMITTED_AT: new Date().toLocaleString("en-CA", {
+      timeZone: "America/Vancouver",
+      dateStyle: "medium",
+      timeStyle: "short",
+    }),
+  };
+}
+
 /** Notification sent to the shop. reply-to is set to the customer. */
 export function shopNotification(data: QuoteInput, photoCount = 0) {
   const rows = [

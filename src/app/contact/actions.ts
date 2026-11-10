@@ -3,9 +3,10 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { site } from "@/config/site";
-import { customerConfirmation, shopNotification } from "@/lib/emails";
+import { SHOP_TEMPLATE, customerConfirmation, shopNotification, shopTemplateVariables } from "@/lib/emails";
 import { PHOTO_LIMITS, quoteSchema, type QuoteState } from "@/lib/quote-schema";
 import { rateLimit } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const MIN_FILL_SECONDS = 3;
 
@@ -69,6 +70,19 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     };
   }
 
+  // Cloudflare Turnstile: the widget's token proves a person filled this in
+  const human = await verifyTurnstile(String(formData.get("cf-turnstile-response") ?? ""), ip);
+  if (!human.ok) {
+    return {
+      status: "error",
+      message:
+        human.reason === "unavailable"
+          ? `We couldn't check that request just now. Please try again, or call ${site.phone}.`
+          : "Please complete the security check above the send button, then send again.",
+      errors: { form: ["turnstile"] },
+    };
+  }
+
   if (!process.env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set — quote request was not delivered:", data.email);
     return {
@@ -86,18 +100,27 @@ export async function submitQuote(_prev: QuoteState, formData: FormData): Promis
     })),
   );
 
+  const envelope = {
+    from: site.fromEmail,
+    to: [site.quoteInbox],
+    replyTo: data.email,
+    subject: shopEmail.subject,
+    attachments,
+  };
+
   try {
-    const { error } = await resend.emails.send({
-      from: site.fromEmail,
-      to: [site.quoteInbox],
-      replyTo: data.email,
-      subject: shopEmail.subject,
-      html: shopEmail.html,
-      text: shopEmail.text,
-      attachments,
+    // The designed template in the Resend dashboard first; if it is missing,
+    // unpublished or rejects the variables, the built-in email still gets the lead through
+    const templated = await resend.emails.send({
+      ...envelope,
+      template: { id: SHOP_TEMPLATE, variables: shopTemplateVariables(data, photos.length) },
     });
 
-    if (error) throw new Error(error.message);
+    if (templated.error) {
+      console.error("Quote template send failed, falling back to built-in email:", templated.error);
+      const { error } = await resend.emails.send({ ...envelope, html: shopEmail.html, text: shopEmail.text });
+      if (error) throw new Error(error.message);
+    }
   } catch (err) {
     console.error("Quote notification failed to send:", err);
     return {

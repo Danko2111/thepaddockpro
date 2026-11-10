@@ -24,6 +24,10 @@ export const PHOTO_LIMITS = {
   types: ["image/jpeg", "image/png", "image/webp"],
 } as const;
 
+/** Turnstile action name: the widget is rendered with it and the server
+    only accepts tokens issued for it */
+export const QUOTE_ACTION = "quote";
+
 export const quoteSchema = z.object({
   name: z.string().trim().min(2, "Please tell us your name.").max(80),
   email: z.email("That email address doesn't look right."),

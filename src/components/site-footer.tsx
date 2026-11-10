@@ -29,9 +29,16 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr]">
           {/* Canonical NAP — must match the Google Business Profile exactly */}
           <div>
-            <div className="flex items-center gap-3">
-              <Image src="/brand/logo.png" alt="" width={150} height={150} className="h-10 w-10 object-contain" />
-              <span className="text-base font-bold uppercase tracking-[0.04em] text-chalk">Paddock&nbsp;Pro</span>
+            <div className="flex items-center gap-4">
+              <Image src="/brand/logo.png" alt="" width={512} height={512} className="h-24 w-24 shrink-0 object-contain" />
+              <Image
+                src="/brand/wordmark.png"
+                alt={site.name}
+                width={921}
+                height={125}
+                sizes="17rem"
+                className="h-auto w-full min-w-0 max-w-[17rem]"
+              />
             </div>
 
             <address className="mt-7 space-y-1 text-sm not-italic leading-relaxed text-mist">
@@ -104,13 +111,6 @@ export function SiteFooter() {
                 </div>
               ))}
             </dl>
-
-            <Link
-              href="/contact"
-              className="pill-ring mt-7 inline-flex rounded-full bg-wall px-5 py-3.5 text-sm font-semibold text-navy transition-colors hover:bg-white"
-            >
-              Request a quote
-            </Link>
           </div>
         </div>
 

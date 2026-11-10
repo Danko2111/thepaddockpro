@@ -39,6 +39,14 @@ export function CtaBand({
 
       <Container className="py-20 sm:py-36">
         <div data-reveal>
+          <Image
+            src="/brand/wordmark.png"
+            alt={`${site.name}: vinyl wrap and PPF, window tint, ceramic coating`}
+            width={921}
+            height={125}
+            sizes="(min-width: 640px) 28rem, 85vw"
+            className="mb-8 h-auto w-full max-w-[28rem]"
+          />
           <h2 className="max-w-[17ch] text-section text-white">{title}</h2>
           <a
             href={site.phoneHref}

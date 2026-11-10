@@ -7,6 +7,7 @@ import { SERVICE_OPTIONS, type QuoteState } from "@/lib/quote-schema";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { PhotoField, type Photo } from "./photo-field";
+import { TurnstileWidget } from "./turnstile-widget";
 
 const initialState: QuoteState = { status: "idle" };
 
@@ -258,11 +259,14 @@ export function QuoteForm() {
         </div>
       </fieldset>
 
-      <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-8">
-        <SubmitButton />
-        <p className="max-w-xs text-xs leading-relaxed text-fog-dim">
-          We use your details to answer this enquiry and nothing else. No lists, no resale.
-        </p>
+      <div className="space-y-6 border-t border-white/10 pt-8">
+        <TurnstileWidget resetKey={state} />
+        <div className="flex flex-wrap items-center gap-6">
+          <SubmitButton />
+          <p className="max-w-xs text-xs leading-relaxed text-fog-dim">
+            We use your details to answer this enquiry and nothing else. No lists, no resale.
+          </p>
+        </div>
       </div>
     </form>
   );

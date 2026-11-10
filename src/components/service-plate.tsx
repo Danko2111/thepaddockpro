@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { shopTime, type Service } from "@/config/services";
-import { imagesByCategory } from "@/lib/gallery";
+import { serviceImage } from "@/lib/gallery";
 import s from "./service-plate.module.css";
 
 /**
@@ -11,7 +11,7 @@ import s from "./service-plate.module.css";
  * folder and the plate picks it up on the next build.
  */
 export function ServicePlate({ service, sizes }: { service: Service; sizes: string }) {
-  const image = imagesByCategory(service.galleryCategory)[0];
+  const image = serviceImage(service);
 
   return (
     <Link href={`/services/${service.slug}`} className={`plate ${s.service}`}>
@@ -22,9 +22,10 @@ export function ServicePlate({ service, sizes }: { service: Service; sizes: stri
             alt=""
             fill
             sizes={sizes}
-            placeholder="blur"
+            placeholder={image.blurDataURL ? "blur" : "empty"}
             blurDataURL={image.blurDataURL}
             className={s.revealImage}
+            style={{ objectPosition: image.position }}
           />
         )}
       </span>

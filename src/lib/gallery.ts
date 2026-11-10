@@ -1,6 +1,6 @@
 import manifest from "@/data/gallery.generated.json";
 import { site } from "@/config/site";
-import { services } from "@/config/services";
+import { services, type Service } from "@/config/services";
 
 export type GalleryImage = {
   src: string;
@@ -40,6 +40,16 @@ export const galleryCount = galleryImages.length;
 export function imagesByCategory(category: string): GalleryImage[] {
   if (category === "all") return galleryImages;
   return galleryImages.filter((image) => image.category === category);
+}
+
+/**
+ * The photo that stands for a service: its own `image` when it has one,
+ * otherwise the first from its gallery folder.
+ */
+export function serviceImage(
+  service: Service,
+): { src: string; alt: string; blurDataURL?: string; position?: string } | null {
+  return service.image ?? imagesByCategory(service.galleryCategory)[0] ?? null;
 }
 
 export function imageBySrc(src: string) {
