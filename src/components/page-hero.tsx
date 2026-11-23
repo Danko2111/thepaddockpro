@@ -28,7 +28,10 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate flex min-h-[min(46rem,85svh)] items-end overflow-hidden bg-navy pt-[4.5rem] text-white">
+    // The tall frame is room for the photograph; without one, the copy sits snug under the nav
+    <section
+      className={`relative isolate flex items-end overflow-hidden bg-navy pt-[4.5rem] text-white ${image ? "min-h-[min(46rem,85svh)]" : ""}`}
+    >
       {image && (
         <>
           <Image

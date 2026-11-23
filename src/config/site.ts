@@ -42,7 +42,7 @@ export const site = {
    * environment. The widget's hostname list in the Cloudflare dashboard must
    * include the production domain, and localhost for development.
    */
-  turnstileSiteKey: "0x4AAAAAAFhgec-Uh_pDWMWq",
+  turnstileSiteKey: "0x4AAAAAAGOBam5MSVD-0kIk",
 
   // ── Location ───────────────────────────────────────────────────────────────
   address: {

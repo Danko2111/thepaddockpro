@@ -19,7 +19,9 @@ declare global {
 
 /**
  * Cloudflare Turnstile, rendered explicitly so the form keeps hold of the
- * widget. Inside a <form> it adds a hidden `cf-turnstile-response` input that
+ * widget, and only shown in the rare case Cloudflare wants the visitor to
+ * click; otherwise it checks silently and takes no space. Inside a <form> it
+ * adds a hidden `cf-turnstile-response` input that
  * the server action verifies. Tokens are single-use, so whenever `resetKey`
  * changes (each time the action returns) the widget is reset and a retry
  * gets a fresh token.
@@ -37,6 +39,7 @@ export function TurnstileWidget({ resetKey }: { resetKey: unknown }) {
       action: QUOTE_ACTION,
       theme: "dark",
       size: "flexible",
+      appearance: "interaction-only",
     });
     return () => {
       if (widgetId.current) turnstile.remove(widgetId.current);
@@ -55,8 +58,7 @@ export function TurnstileWidget({ resetKey }: { resetKey: unknown }) {
         strategy="afterInteractive"
         onReady={() => setReady(true)}
       />
-      {/* Holds the widget's height so the button doesn't jump when it loads */}
-      <div ref={container} className="min-h-[65px]" />
+      <div ref={container} />
     </>
   );
 }

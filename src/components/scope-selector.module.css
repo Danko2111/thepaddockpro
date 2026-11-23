@@ -2,8 +2,11 @@
    the chosen one open in a panel. Plain radio buttons and :has(), so it
    works without JavaScript and every option stays in the HTML. */
 
+/* minmax(0, …) so the pill row scrolls inside its own strip on phones instead
+   of growing the column, and with it the whole page, to fit every pill */
 .selector {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -29,7 +32,10 @@
   }
 }
 
+/* Positioned so each hidden radio sits inside its own pill: focusing it on a
+   tap then scrolls the pill strip, not the page */
 .tab {
+  position: relative;
   flex: none;
   display: flex;
   align-items: center;

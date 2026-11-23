@@ -119,7 +119,8 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-navy-2 p-6">
+              {/* Desktop only: on phones this lands below the form, after it's been sent */}
+              <div className="hidden rounded-2xl border border-white/10 bg-navy-2 p-6 lg:block">
                 <h2 className="text-sm font-bold tracking-normal text-white">Photos help</h2>
                 <p className="mt-3 text-sm leading-relaxed text-fog">
                   Add a three-quarter front, a straight side, and close-ups of any damage or previous paintwork

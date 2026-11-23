@@ -43,13 +43,21 @@ export async function verifyTurnstile(token: string, remoteip?: string): Promise
     return { ok: false, reason: "unavailable" };
   }
   if (!token) return { ok: false, reason: "missing" };
+  // Real tokens are well under this; anything longer isn't worth a round trip
+  if (token.length > 2048) return { ok: false, reason: "failed" };
 
   const body = new URLSearchParams({ secret, response: token });
   if (remoteip && remoteip !== "unknown") body.set("remoteip", remoteip);
 
   let result: Siteverify;
   try {
-    const res = await fetch(SITEVERIFY, { method: "POST", body, cache: "no-store" });
+    const res = await fetch(SITEVERIFY, {
+      method: "POST",
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`siteverify responded ${res.status}`);
     result = (await res.json()) as Siteverify;
   } catch (err) {
     console.error("Turnstile siteverify request failed:", err);

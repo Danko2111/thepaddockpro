@@ -114,9 +114,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-16 border-t border-white/10 pt-8 text-sm text-mist/70">
-          © {new Date().getFullYear()} {site.legalName}, {fullAddress}
-        </p>
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-mist/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {site.legalName}, {fullAddress}
+          </p>
+          <Link href="/privacy" className="transition-colors hover:text-white">
+            Privacy policy
+          </Link>
+        </div>
       </Container>
     </footer>
   );
