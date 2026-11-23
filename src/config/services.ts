@@ -12,10 +12,22 @@ export type Service = {
   /** Matches a folder name under /public/gallery */
   galleryCategory: string;
   /**
-   * A photo for this service alone, used in place of the first image from its
-   * gallery folder. Keep it under /public/brand so it stays out of the gallery.
+   * The photo that leads for this service, in place of the first image from
+   * its gallery folder. A gallery photo, or one under /public/brand to keep it
+   * out of the gallery.
    */
-  image?: { src: string; alt: string; position?: string };
+  image?: {
+    src: string;
+    alt: string;
+    position?: string;
+    /** Crop for the 4:3 frame on /services, when the hero's crop doesn't suit it */
+    listPosition?: string;
+  };
+  /**
+   * Gallery photo for the slide-over on the homepage card, when it should
+   * differ from `image`, or the same photo cropped differently there
+   */
+  plateImage?: { src: string; position?: string };
   intro: string[];
   options: { name: string; detail: string }[];
   materials: string[];
@@ -35,6 +47,12 @@ export const services: Service[] = [
     metaDescription:
       "Full colour change vinyl wraps in gloss, satin, matte, metallic and colour-shift finishes. Installed with 3M 2080, Avery SW900 and Inozetek film over fully disassembled panels.",
     galleryCategory: "colour-change",
+    // Pinned: the folder now opens on the Lambo door jamb close-up
+    image: {
+      src: "/gallery/colour-change/04-chevrolet-camaro-zl1-satin-black.jpg",
+      alt: "Chevrolet Camaro ZL1 1LE in satin black at Paddock Pro in Langley, BC",
+      position: "center 60%",
+    },
     intro: [
       "A colour change wrap is a cast vinyl film laid over your existing paint. Done properly it reads like a factory finish from three feet away and reverses cleanly years later, which is why it has become the default way to change a car's colour without committing to a respray.",
       "The difference between a wrap that lasts five years and one that lifts in five months is almost entirely preparation. We remove badges, handles, lights and trim rather than cutting around them, decontaminate every panel, and post-heat every tucked edge and recess so the film loses its memory and stays where it was put.",
@@ -84,12 +102,10 @@ export const services: Service[] = [
     metaDescription:
       "Self-healing paint protection film in partial front, full front, track and full-body coverage. Computer-cut patterns with wrapped edges to guard against stone chips and road rash.",
     galleryCategory: "ppf",
-    // The CTA band's photo. Unsplash licence (free commercial use, no
-    // attribution required); stock, so never in the gallery.
     image: {
-      src: "/brand/cta-ppf-install.jpg",
-      alt: "Installer tucking clear paint protection film around the headlight of a grey Mercedes-Benz",
-      position: "60% 55%",
+      src: "/gallery/ppf/04-ford-mustang-shelby-gt500-ppf-front.jpg",
+      alt: "Front three-quarter view of a blue Ford Mustang Shelby GT500 with a full front of paint protection film",
+      position: "center 60%",
     },
     intro: [
       "Paint protection film is a thick clear urethane laid over your paint to absorb stone chips, road rash and light scratching. Unlike a ceramic coating — which is a hard, microns-thin layer that helps with chemical etching and cleaning — PPF has real physical thickness and is the only product that actually stops a rock.",
@@ -189,11 +205,7 @@ export const services: Service[] = [
     metaDescription:
       "Chrome delete, roof and mirror wraps, racing stripes, badge overlays and custom cut decals. The detail work that changes a car's character without a full wrap.",
     galleryCategory: "decals",
-    image: {
-      src: "/brand/services/decals-accents-fender-install.jpg",
-      alt: "Gloved installer trimming orange vinyl around a front fender vent with a knife",
-      position: "center 40%",
-    },
+    plateImage: { src: "/gallery/decals/01-bmw-4-series-euro-speed-barn-decals.jpg", position: "center 50%" },
     intro: [
       "Not every car needs a full colour change. Blacking out the window trim, wrapping the roof or reworking the badges can shift a car's character more than most owners expect, for a fraction of the cost and in a fraction of the time.",
       "These are the jobs where shortcuts show most clearly, because everything happens at the edges — around trim, into recesses, along a beltline your eye follows the length of the car. Same disassembly, same post-heat, same standard as a full wrap.",
@@ -287,44 +299,58 @@ export const services: Service[] = [
   {
     slug: "ceramic-coating",
     index: "06",
-    name: "Ceramic Coating",
-    shortName: "Ceramic",
-    navLabel: "Ceramic coating",
-    tagline: "Easier washing, deeper gloss, real chemical resistance.",
-    metaTitle: "Ceramic Coating in Langley, BC",
+    name: "Paint Correction & Ceramic Coating",
+    shortName: "Correction & Coating",
+    navLabel: "Correction & coating",
+    tagline: "Corrected first, then coated to last.",
+    metaTitle: "Paint Correction & Ceramic Coating in Langley, BC",
     metaDescription:
-      "Professional ceramic coating over paint, PPF or vinyl wrap. Paint correction first, then a bonded SiO₂ layer that repels water, resists etching and makes the car far easier to keep clean.",
+      "Machine paint correction from one to four stages, wet sanding for deeper defects, and Victoria's Car Care ceramic coatings with 3, 5, 7 and 9-year warranties. Done in the shop in Langley by Cody Details.",
     galleryCategory: "ceramic-coating",
-    // Unsplash licence (free commercial use, no attribution required). Stock,
-    // not the shop's own work: fine for the service page, never in the gallery.
     image: {
-      src: "/brand/services/ceramic-coating-polisher-headlight.jpg",
-      alt: "Dual-action polisher correcting the gloss black paint above an SUV's headlight before ceramic coating",
-      position: "30% 55%",
+      src: "/gallery/ceramic-coating/03-bmw-m440i-ceramic-coating-application.jpg",
+      alt: "Detailer applying ceramic coating with an applicator pad to the roof of a dark BMW M440i",
+      position: "center 33%",
+      listPosition: "center 48%",
     },
+    plateImage: { src: "/gallery/ceramic-coating/02-paint-correction-machine-polish.jpg" },
     intro: [
-      "A ceramic coating is a liquid silica polymer that bonds to your clear coat and cures into a hard, slick, hydrophobic layer. Water beads and sheets off instead of sitting, road film has less to grip, and washing gets dramatically quicker — which matters more than it sounds, because most swirl marks in paint come from washing, not from driving.",
-      "Be clear about what it is not. A coating is measured in microns and will not stop a stone chip; that is what film is for. What it does do is resist the chemical attacks that actually mark paint on the coast — bird droppings, tree sap, road salt, industrial fallout and hard-water spotting — and hold a gloss level that wax cannot maintain past a couple of months.",
+      "Correction and coating are done here in the shop by Cody Details, who has been detailing cars since 2012. Every job starts the same way: a hand wash, then the paint, trim, glass, wheels and door jambs are decontaminated so nothing gets polished into the finish or sealed under the coating.",
+      "Then the paint is machine corrected. A coating is transparent and bonds for years, so it locks in whatever is underneath it: correct first and it preserves a finish worth keeping, skip it and it preserves the swirls. Light wear takes a single-stage polish. Heavier swirls, haze and scratching take two to four stages, and defects too deep for polish alone are wet sanded level first.",
+      "The coatings are from Victoria's Car Care, a system known for its film build and gloss, in 3, 5, 7 and 9-year packages. Each one coats every painted and trim surface, the exterior glass and the wheel faces, and your first maintenance wash afterwards is on us. What a coating won't do is stop a stone chip; that is what paint protection film is for, and the two are made to work together.",
     ],
     options: [
-      { name: "Paint correction first", detail: "A coating locks in whatever is underneath it, permanently. Swirls and etching get corrected before anything is applied — this is the majority of the labour and the majority of the cost." },
-      { name: "Single-stage coating", detail: "One bonded layer over corrected paint. The sensible baseline for a daily driver kept outdoors." },
-      { name: "Multi-layer systems", detail: "Base plus topper for greater thickness, sharper water behaviour and longer service life. Suited to vehicles that get used hard and washed often." },
-      { name: "Coating over PPF", detail: "Film-safe coating applied over paint protection film, so the film itself becomes hydrophobic and easier to clean. The standard pairing with a full front." },
-      { name: "Coating over vinyl", detail: "Wrap-safe coating over a cured colour change. Makes a wrapped car far easier to wash and helps gloss films hold their depth." },
-      { name: "Glass, wheels and trim", detail: "Coated glass sheds rain at speed and needs the wipers less. Coated wheels release brake dust instead of baking it on." },
+      { name: "Stage 1–2 correction", detail: "A single-stage polish brings back gloss and takes out light swirls. Two stages go after heavier swirl marks, haze, moderate scratches and oxidation." },
+      { name: "Stage 3–4 correction", detail: "Three and four-stage rotary correction for neglected paint and deep swirls and scratches, with a full exterior decontamination and a thorough detail of the wheels, tires and wheel wells." },
+      { name: "Wet sanding", detail: "Levels the clear coat when polishing alone can't reach a defect: orange peel, deep scratches, water spot etching, and runs or nibs from earlier bodywork. Used only when the paint needs it, and quoted per job." },
+      { name: "3 or 5-year coating", detail: "Elite Ceramic Protection with a 3 or 5-year warranty. Includes the wash and decontamination, single-stage correction, and coating on the paint, trim, exterior glass and wheel faces." },
+      { name: "7 or 9-year coating", detail: "The longest-lasting packages, with a 7 or 9-year warranty, for cars kept for the long haul. Extra correction stages can be added to any package." },
+      { name: "Wheels off", detail: "The wheels come off so the faces and inner barrels can be decontaminated and coated, along with the brake calipers." },
+      { name: "Interior coating", detail: "Coats leather, vinyl, plastics and trim against stains, spills, UV fading and early wear." },
     ],
-    materials: ["Professional-grade SiO₂ coatings"], // ⛔ TODO name the actual coating brand and warranty tier
+    materials: ["Victoria's Car Care ceramic coatings"],
     spec: [
       { label: "Typical shop time", value: "2–4 days with correction" },
-      { label: "Expected life", value: "2–5 years by system" },
-      { label: "Over PPF or vinyl", value: "Yes, film-safe products" },
-      { label: "First 7 days", value: "No wash while curing" },
+      { label: "Coating warranty", value: "3, 5, 7 or 9 years" },
+      { label: "Paint correction", value: "1 to 4 stages" },
+      { label: "First maintenance wash", value: "Included" },
     ],
     faqs: [
       {
+        q: "Which package is right for my car?",
+        a: "Send a few photos or bring the car in. We look at the condition of the paint, how the car is used and stored, and how long you plan to keep it, then recommend the correction and coating that make sense for it, not the most expensive one on the list.",
+      },
+      {
+        q: "Is paint correction really worth it?",
+        a: "If you can see swirls, light scratches or a dull finish in the sun, yes. Most owners don't realise how much of the gloss is still in their paint until it has been corrected. And if the car is being coated, correction is the part that decides how it will look for the life of the coating.",
+      },
+      {
+        q: "When does paint need wet sanding?",
+        a: "Only when a defect sits too deep for a machine polish: heavy orange peel, deep scratches, etched water spots, or runs and dust nibs left from a respray. Sanding levels the clear coat around the defect so it is gone rather than hidden, then the paint is polished back to full gloss. On most cars it isn't needed at all.",
+      },
+      {
         q: "Ceramic coating or PPF — which should I get?",
-        a: "They are not competitors, they are layers. PPF is physical thickness that stops stone chips and road rash on the panels that take the hits. A coating is a chemical layer that resists etching and UV and makes the whole car easier to clean, but it will not stop a rock. The usual answer on a car worth protecting is PPF on the front-facing panels and a coating over everything, film included.",
+        a: "They are not competitors, they are layers. PPF is physical thickness that stops stone chips and road rash on the panels that take the hits. A coating is a chemical layer that resists etching and UV and makes the whole car easier to clean, but it will not stop a rock. The usual answer on a car worth protecting is PPF on the front-facing panels and a coating over everything else.",
       },
       {
         q: "Does a coating stop scratches?",
@@ -332,11 +358,7 @@ export const services: Service[] = [
       },
       {
         q: "Do I still have to wash the car?",
-        a: "Yes — but far less often and far more easily. Dirt has less to bond to, most of it comes off with a rinse, and water sheets away instead of drying into spots. Hand wash with a pH-neutral soap; the coating does the rest. Skipping washes entirely still lets contaminants sit and eventually etch through.",
-      },
-      {
-        q: "Why does correction cost more than the coating itself?",
-        a: "Because a coating is transparent and permanent for its service life. Every swirl, hologram and etch mark under it gets sealed in and preserved for the next several years. Machine-correcting paint back to a proper finish is skilled, slow work, and it is the part that decides whether the result looks extraordinary or merely shiny.",
+        a: "Yes, but far less often and far more easily. Dirt has less to bond to, most of it comes off with a rinse, and water sheets away instead of drying into spots. Your first maintenance wash is included, and we can set you up with a maintenance plan after that.",
       },
     ],
   },

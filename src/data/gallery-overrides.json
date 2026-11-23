@@ -1,16 +1,144 @@
 {
   "_readme": "Optional per-image overrides, keyed by image src. Titles, captions and alt text are derived from the folder and filename by default — only add an entry when you want to be precise. Delete _readme whenever you like.",
-  "/gallery/colour-change/01-vw-golf-gti-satin-slate-blue.jpg": {
+  "/gallery/colour-change/01-lamborghini-gallardo-nardo-grey-wrap-door-jamb.jpg": {
+    "title": "Lamborghini Gallardo · Door Jambs",
+    "caption": "Jambs wrapped to match, so the Nardo Grey carries on when the door opens.",
+    "alt": "Open door of a Lamborghini Gallardo Superleggera showing Nardo Grey wrapped door jambs and sill at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/02-bmw-m3-e92-midnight-purple.jpg": {
+    "title": "BMW M3 E92 · Midnight Purple",
+    "caption": "E92 M3 in deep purple with carbon accents.",
+    "alt": "BMW E92 M3 coupe in deep midnight purple on silver mesh wheels at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/03-bmw-m2-satin-white-wrap.jpg": {
+    "title": "BMW M2 · Satin White Wrap",
+    "caption": "G87 M2 in satin white.",
+    "alt": "Front of a BMW G87 M2 wrapped in satin white on the speckled floor of the Paddock Pro shop in Langley, BC",
+    "featured": true
+  },
+  "/gallery/colour-change/04-chevrolet-camaro-zl1-satin-black.jpg": {
+    "title": "Chevrolet Camaro ZL1",
+    "caption": "Camaro ZL1 1LE in satin black.",
+    "alt": "Chevrolet Camaro ZL1 1LE in satin black at Paddock Pro in Langley, BC",
+    "featured": true
+  },
+  "/gallery/colour-change/05-lamborghini-gallardo-nardo-grey-wrap.jpg": {
+    "title": "Lamborghini Gallardo · Nardo Grey Wrap",
+    "caption": "Full colour change to Nardo Grey, in coloured paint protection film.",
+    "alt": "Lamborghini Gallardo Superleggera with a Nardo Grey colour change wrap, front three-quarter view at Paddock Pro in Langley, BC",
+    "featured": true
+  },
+  "/gallery/colour-change/06-lamborghini-gallardo-nardo-grey-wrap-rear.jpg": {
+    "title": "Lamborghini Gallardo · Rear",
+    "caption": "The Nardo Grey wrap from behind, wing up.",
+    "alt": "Rear of a Lamborghini Gallardo Superleggera in a Nardo Grey colour change wrap at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/07-bmw-m3-e92-midnight-purple-side.jpg": {
+    "title": "BMW M3 E92 · Under the Blossoms",
+    "caption": "The same E92, side on under the cherry blossoms.",
+    "alt": "BMW E92 M3 in midnight purple with a carbon fender parked under pink cherry blossoms at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/08-ford-focus-rs-nardo-grey-wrap.jpg": {
+    "title": "Ford Focus RS · Nardo Grey Wrap",
+    "caption": "Focus RS in Nardo Grey with a carbon hood.",
+    "alt": "Ford Focus RS hatchback in a Nardo Grey wrap with a carbon fibre hood at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/09-vw-golf-gti-satin-slate-blue.jpg": {
     "title": "VW Golf GTI · Satin Slate Blue",
     "caption": "Full colour change in satin slate blue.",
     "alt": "Volkswagen Golf GTI wrapped in satin slate blue vinyl, lowered on silver wheels, photographed in the Paddock Pro shop in Langley, BC",
     "featured": true
   },
-  "/gallery/colour-change/02-ford-f150-white.jpg": {
-    "_note": "⛔ CHECK — what did this truck actually get? The caption and folder are a best guess from the photo. If it was PPF, tint or ceramic, just move the file into that folder and rename it; everything else updates on the next build.",
-    "title": "Ford F-150",
-    "caption": "Lowered F-150 in the Langley bay.",
-    "alt": "Lowered white Ford F-150 on black wheels under hexagon lighting in the Paddock Pro shop in Langley, BC"
+  "/gallery/colour-change/10-ford-mustang-mach-e-satin-black.jpg": {
+    "_note": "⛔ CHECK — still a best guess: confirm the Mach-E was a colour change wrap.",
+    "title": "Ford Mustang Mach-E",
+    "caption": "Mach-E in a satin dark finish.",
+    "alt": "Ford Mustang Mach-E in a satin dark grey finish at Paddock Pro in Langley, BC"
+  },
+  "/gallery/colour-change/11-bmw-m340i-unwrapped.jpg": {
+    "_note": "⛔ CHECK — the client's list says 'BMW M340i – Unwrapped'. Filed under colour change as a wrap removal; confirm that's what it means.",
+    "title": "BMW M340i · Unwrapped",
+    "caption": "Wrap removed, back to the factory paint.",
+    "alt": "Black BMW M340i sedan with red brake calipers at sunset after wrap removal at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/01-ford-mustang-shelby-gt500-ppf-install.jpg": {
+    "title": "Shelby GT500 · PPF Install",
+    "caption": "Laying film over the front fender.",
+    "alt": "Installer squeegeeing paint protection film onto the front fender of a blue Ford Mustang Shelby GT500 at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/02-ford-mustang-shelby-gt500-blue-ppf.jpg": {
+    "title": "Shelby GT500 · Paint Protection Film",
+    "caption": "Blue GT500 with its stripes under clear film.",
+    "alt": "Blue Ford Mustang Shelby GT500 with white stripes protected in clear paint protection film at Paddock Pro in Langley, BC",
+    "featured": true
+  },
+  "/gallery/ppf/03-ford-mustang-shelby-gt500-ppf-hood-detail.jpg": {
+    "title": "Shelby GT500 · Hood Detail",
+    "caption": "Film wrapped around the vented hood and stripes.",
+    "alt": "Close-up of the vented hood and white stripes of a blue Shelby GT500 under paint protection film at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/04-ford-mustang-shelby-gt500-ppf-front.jpg": {
+    "title": "Shelby GT500 · Front End",
+    "caption": "The full front in clear film.",
+    "alt": "Front three-quarter view of a blue Ford Mustang Shelby GT500 with a full front of paint protection film at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/05-audi-rs3-ppf-front-install.jpg": {
+    "title": "Audi RS3 · PPF Install",
+    "caption": "Two installers laying film across the front end.",
+    "alt": "Two installers fitting paint protection film over the hood and headlights of a grey Audi RS3 at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/06-audi-rs3-ppf-door-install.jpg": {
+    "title": "Audi RS3 · Door Panel",
+    "caption": "Squeegeeing film across the door.",
+    "alt": "Installer squeegeeing paint protection film onto the door of a grey Audi RS3 at Paddock Pro in Langley, BC"
+  },
+  "/gallery/decals/01-bmw-4-series-euro-speed-barn-decals.jpg": {
+    "title": "Euro Speed Barn · BMW 4 Series",
+    "caption": "Custom cut Euro Speed Barn graphics.",
+    "alt": "Grey BMW 4 Series with custom cut Euro Speed Barn side graphics at Paddock Pro in Langley, BC",
+    "featured": true
+  },
+  "/gallery/ceramic-coating/01-spot-sanding-before-paint-correction.jpg": {
+    "_note": "⛔ CHECK — picked as the 'spot sanding' photo; confirm.",
+    "title": "Spot Sanding",
+    "caption": "Levelling a defect by hand before the machine polish.",
+    "alt": "Gloved hands spot sanding and wiping down navy blue paint beside a taillight at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ceramic-coating/02-paint-correction-machine-polish.jpg": {
+    "title": "Paint Correction",
+    "caption": "Machine polishing the swirls out before anything gets coated.",
+    "alt": "Detailer machine polishing the door of a grey vehicle during paint correction at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ceramic-coating/03-bmw-m440i-ceramic-coating-application.jpg": {
+    "title": "Ceramic Coating · BMW M440i",
+    "caption": "Laying the coating by hand, one panel at a time.",
+    "alt": "Detailer applying ceramic coating with an applicator pad to the roof of a dark BMW M440i at Paddock Pro in Langley, BC",
+    "featured": true
+  },
+  "/gallery/ceramic-coating/04-ford-f150-white-corrected-and-coated.jpg": {
+    "title": "Ford F-150 · Corrected and Coated",
+    "caption": "Lowered F-150, corrected and ceramic coated.",
+    "alt": "Lowered white Ford F-150 on black wheels under hexagon lighting after paint correction and ceramic coating at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ceramic-coating/05-ford-bronco-corrected-and-coated.jpg": {
+    "title": "Ford Bronco · Corrected and Coated",
+    "caption": "Blue Bronco, corrected and coated in the shop.",
+    "alt": "Blue Ford Bronco in front of the Paddock Pro sign after paint correction and ceramic coating, in Langley, BC"
+  },
+  "/gallery/ceramic-coating/06-ford-shelby-gt500-black-corrected-and-coated.jpg": {
+    "title": "Shelby GT500 · Corrected and Coated",
+    "caption": "Black GT500, corrected and coated.",
+    "alt": "Black Ford Shelby GT500 with silver stripes under hexagon lighting after paint correction and ceramic coating at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ceramic-coating/07-harley-davidson-corrected-and-coated.jpg": {
+    "title": "Harley-Davidson · Corrected and Coated",
+    "caption": "Orange Harley bagger, corrected and coated.",
+    "alt": "Orange and black Harley-Davidson touring motorcycle in front of the Paddock Pro sign after paint correction and ceramic coating, in Langley, BC"
+  },
+  "/gallery/ceramic-coating/08-acura-nsx-gloss-black-ceramic-coating.jpg": {
+    "title": "Acura NSX · Ceramic Coating",
+    "caption": "Gloss black NSX, corrected and coated.",
+    "alt": "Gloss black Acura NSX after paint correction and ceramic coating at Paddock Pro in Langley, BC"
   },
   "/gallery/fleet/01-fire-alert-mercedes-sprinter-wrap.jpg": {
     "title": "Fire-Alert · Mercedes Sprinter",
@@ -22,12 +150,6 @@
     "title": "R.H. Mechanical · Ford Transit",
     "caption": "Full-height Transit wrapped for commercial, strata and industrial work.",
     "alt": "Ford Transit high-roof van wrapped in blue and black R.H. Mechanical Ltd fleet graphics by Paddock Pro in Langley, BC",
-    "featured": true
-  },
-  "/gallery/ceramic-coating/01-acura-nsx-gloss-black-ceramic-coating.jpg": {
-    "title": "Acura NSX · Ceramic Coating",
-    "caption": "Gloss black NSX, corrected and coated.",
-    "alt": "Gloss black Acura NSX after paint correction and ceramic coating at Paddock Pro in Langley, BC",
     "featured": true
   },
   "/gallery/fleet/03-milwaukee-police-ford-interceptor-and-tahoe-livery.jpg": {
@@ -58,58 +180,10 @@
     "caption": "Close-up of the Fire-Alert rear graphics.",
     "alt": "Close-up of the red and white Fire-Alert logo on a black Mercedes-Benz Sprinter van wrap by Paddock Pro in Langley, BC"
   },
-  "/gallery/colour-change/03-ford-mustang-mach-e-satin-black.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "Ford Mustang Mach-E",
-    "caption": "Mach-E in a satin dark finish.",
-    "alt": "Ford Mustang Mach-E in a satin dark grey finish, photographed by Paddock Pro in Langley, BC"
-  },
-  "/gallery/colour-change/04-chevrolet-camaro-zl1-satin-black.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "Chevrolet Camaro ZL1",
-    "caption": "Camaro ZL1 1LE in satin black.",
-    "alt": "Chevrolet Camaro ZL1 1LE in satin black, photographed by Paddock Pro in Langley, BC",
+  "/gallery/window-tint/01-window-tint-film-install-door-glass.jpg": {
+    "title": "Window Tint · Door Glass",
+    "caption": "Squeegeeing film onto the inside of the door glass.",
+    "alt": "Installer squeegeeing window tint film onto the inside of a car's door glass at Paddock Pro in Langley, BC",
     "featured": true
-  },
-  "/gallery/colour-change/05-bmw-m3-e92-midnight-purple.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "BMW M3 E92 · Midnight Purple",
-    "caption": "E92 M3 in deep purple with carbon accents.",
-    "alt": "BMW E92 M3 coupe in deep midnight purple on silver mesh wheels, photographed by Paddock Pro in Langley, BC"
-  },
-  "/gallery/colour-change/06-bmw-m3-e92-midnight-purple-side.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "BMW M3 E92 · Under the Blossoms",
-    "caption": "The same E92, side on under the cherry blossoms.",
-    "alt": "BMW E92 M3 in midnight purple with a carbon fender parked under pink cherry blossoms, photographed by Paddock Pro in Langley, BC"
-  },
-  "/gallery/colour-change/07-ford-focus-rs-grey.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "Ford Focus RS",
-    "caption": "Focus RS in grey with a carbon hood.",
-    "alt": "Grey Ford Focus RS hatchback with a carbon fibre hood, photographed by Paddock Pro in Langley, BC"
-  },
-  "/gallery/ppf/01-lamborghini-gallardo-nardo-grey-ppf.jpg": {
-    "title": "Lamborghini Gallardo · Nardo Grey PPF",
-    "caption": "Full wrap in Nardo Grey coloured paint protection film.",
-    "alt": "Lamborghini Gallardo Superleggera wrapped in Nardo Grey coloured paint protection film, photographed by Paddock Pro in Langley, BC",
-    "featured": true
-  },
-  "/gallery/ppf/02-lamborghini-gallardo-nardo-grey-ppf-rear.jpg": {
-    "title": "Lamborghini Gallardo · Rear",
-    "caption": "The Nardo Grey PPF from behind, wing up.",
-    "alt": "Rear of a Lamborghini Gallardo Superleggera in Nardo Grey coloured paint protection film, photographed by Paddock Pro in Langley, BC"
-  },
-  "/gallery/ppf/03-bmw-m2-alpine-white.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "BMW M2 · Alpine White",
-    "caption": "White G87 M2, front end.",
-    "alt": "Front of a white BMW G87 M2 on the speckled floor of the Paddock Pro shop in Langley, BC"
-  },
-  "/gallery/ceramic-coating/02-bmw-m340i-black.jpg": {
-    "_note": "⛔ CHECK — folder is a best guess from the photo. If the service is wrong, move/rename the file and update this key.",
-    "title": "BMW M340i",
-    "caption": "Black M340i at sunset.",
-    "alt": "Black BMW M340i sedan with red brake calipers at sunset, photographed by Paddock Pro in Langley, BC"
   }
 }

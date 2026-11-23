@@ -21,15 +21,13 @@ export function CtaBand({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
-      {/* Unsplash licence (free commercial use, no attribution required).
-          Stock, not the shop's own work: fine as an atmosphere photo here,
-          never in the gallery. Photo: Deniz Demirci. */}
+      {/* Portrait source: sit low so the band shows the Bronco, not the ceiling */}
       <Image
-        src="/brand/cta-ppf-install.jpg"
+        src="/brand/hero-bronco.jpg"
         alt=""
         fill
         sizes="100vw"
-        className="-z-20 object-cover object-[60%_55%]"
+        className="-z-20 object-cover object-[center_80%]"
       />
       {/* Weighted to the copy; on phones the copy spans the frame, so shade evenly */}
       <div

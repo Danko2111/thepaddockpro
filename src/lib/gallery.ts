@@ -48,8 +48,10 @@ export function imagesByCategory(category: string): GalleryImage[] {
  */
 export function serviceImage(
   service: Service,
-): { src: string; alt: string; blurDataURL?: string; position?: string } | null {
-  return service.image ?? imagesByCategory(service.galleryCategory)[0] ?? null;
+): { src: string; alt: string; blurDataURL?: string; position?: string; listPosition?: string } | null {
+  // A gallery photo brings its blur placeholder along
+  if (service.image) return { ...imageBySrc(service.image.src), ...service.image };
+  return imagesByCategory(service.galleryCategory)[0] ?? null;
 }
 
 export function imageBySrc(src: string) {

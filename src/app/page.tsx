@@ -31,8 +31,8 @@ export const metadata = buildMetadata({
 
 /** The three frames under "Out of the paddock", picked by the client */
 const WORK = [
-  "/gallery/colour-change/01-vw-golf-gti-satin-slate-blue.jpg",
-  "/gallery/ceramic-coating/01-acura-nsx-gloss-black-ceramic-coating.jpg",
+  "/gallery/colour-change/04-chevrolet-camaro-zl1-satin-black.jpg",
+  "/gallery/ceramic-coating/03-bmw-m440i-ceramic-coating-application.jpg",
   "/gallery/fleet/02-rh-mechanical-ford-transit-wrap.jpg",
 ];
 
@@ -46,7 +46,7 @@ export default function HomePage() {
       {/* ── Hero: one big photograph ───────────────────────────────────── */}
       <section className={s.hero}>
         <Image
-          src="/brand/hero-bronco.jpg"
+          src="/gallery/fleet/05-paddock-pro-ford-transit-shop-van-wrap.jpg"
           alt=""
           fill
           priority

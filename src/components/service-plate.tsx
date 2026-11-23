@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { shopTime, type Service } from "@/config/services";
-import { serviceImage } from "@/lib/gallery";
+import { imageBySrc, serviceImage } from "@/lib/gallery";
 import s from "./service-plate.module.css";
 
 /**
  * One service as a slanted plate linking to its page. On hover (or focus) a
- * layer wipes across on the slant: a car from that service's gallery folder
- * where one exists, plain navy where it doesn't yet. Drop a photo into the
- * folder and the plate picks it up on the next build.
+ * layer wipes across on the slant: the service's `plateImage` if it has one,
+ * otherwise its lead photo, plain navy where it has neither yet. Drop a photo
+ * into the folder and the plate picks it up on the next build.
  */
 export function ServicePlate({ service, sizes }: { service: Service; sizes: string }) {
-  const image = serviceImage(service);
+  const plate = service.plateImage ? imageBySrc(service.plateImage.src) : null;
+  const image = plate ? { ...plate, position: service.plateImage?.position } : serviceImage(service);
 
   return (
     <Link href={`/services/${service.slug}`} className={`plate ${s.service}`}>

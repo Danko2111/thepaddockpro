@@ -31,11 +31,12 @@
   color: #fff;
 }
 
-/* Portrait source: sit low enough to keep both the Bronco and the wall sign */
+/* Landscape source: on narrow screens hold to the right, where the van sits
+   under the wall sign */
 .heroImage {
   z-index: -2;
   object-fit: cover;
-  object-position: center 66%;
+  object-position: 70% 60%;
 }
 
 /* Weighted to the left where the copy sits; the right of the frame, with
