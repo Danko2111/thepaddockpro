@@ -28,6 +28,8 @@ export type Service = {
    * differ from `image`, or the same photo cropped differently there
    */
   plateImage?: { src: string; position?: string };
+  /** Gallery photo for the banner on the service's own page, when it should differ from `image` */
+  heroImage?: { src: string; position?: string };
   intro: string[];
   options: { name: string; detail: string }[];
   materials: string[];
@@ -314,6 +316,7 @@ export const services: Service[] = [
       listPosition: "center 48%",
     },
     plateImage: { src: "/gallery/ceramic-coating/02-paint-correction-machine-polish.jpg" },
+    heroImage: { src: "/gallery/ceramic-coating/02-paint-correction-machine-polish.jpg", position: "center 50%" },
     intro: [
       "Correction and coating are done here in the shop by Cody Details, who has been detailing cars since 2012. Every job starts the same way: a hand wash, then the paint, trim, glass, wheels and door jambs are decontaminated so nothing gets polished into the finish or sealed under the coating.",
       "Then the paint is machine corrected. A coating is transparent and bonds for years, so it locks in whatever is underneath it: correct first and it preserves a finish worth keeping, skip it and it preserves the swirls. Light wear takes a single-stage polish. Heavier swirls, haze and scratching take two to four stages, and defects too deep for polish alone are wet sanded level first.",

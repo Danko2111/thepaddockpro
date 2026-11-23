@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { ServicePlate } from "@/components/service-plate";
 import { ScopeSelector } from "@/components/scope-selector";
 import { services, serviceBySlug } from "@/config/services";
-import { imagesByCategory, serviceImage } from "@/lib/gallery";
+import { imageBySrc, imagesByCategory, serviceImage } from "@/lib/gallery";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
@@ -35,7 +35,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const images = imagesByCategory(service.galleryCategory);
-  const hero = serviceImage(service);
+  const ownHero = service.heroImage ? imageBySrc(service.heroImage.src) : null;
+  const hero = ownHero ? { ...ownHero, position: service.heroImage?.position } : serviceImage(service);
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   const trail = [
