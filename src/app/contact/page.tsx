@@ -35,8 +35,8 @@ export default function ContactPage() {
         breadcrumbs={trail}
         title={<>Tell us about the <span className="accent">vehicle</span></>}
         lede="The more you give us up front, the closer the first number is to the final one. Every enquiry is read by a person, and we normally reply within one business day."
-        image={{ src: "/brand/hero-shop-lineup.jpg" }}
-        imagePosition="center 70%"
+        image={{ src: "/gallery/fleet/05-paddock-pro-ford-transit-shop-van-wrap.jpg" }}
+        imagePosition="40% 30%"
       />
 
       <section className="bay py-16 sm:py-24">
