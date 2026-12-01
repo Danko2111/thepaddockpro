@@ -61,33 +61,44 @@
     "caption": "Wrap removed, back to the factory paint.",
     "alt": "Black BMW M340i sedan with red brake calipers at sunset after wrap removal at Paddock Pro in Langley, BC"
   },
-  "/gallery/ppf/01-ford-mustang-shelby-gt500-ppf-install.jpg": {
-    "title": "Shelby GT500 · PPF Install",
-    "caption": "Laying film over the front fender.",
-    "alt": "Installer squeegeeing paint protection film onto the front fender of a blue Ford Mustang Shelby GT500 at Paddock Pro in Langley, BC"
-  },
-  "/gallery/ppf/02-ford-mustang-shelby-gt500-blue-ppf.jpg": {
+  "/gallery/ppf/01-ford-mustang-shelby-gt500-blue-ppf.jpg": {
     "title": "Shelby GT500 · Paint Protection Film",
     "caption": "Blue GT500 with its stripes under clear film.",
     "alt": "Blue Ford Mustang Shelby GT500 with white stripes protected in clear paint protection film at Paddock Pro in Langley, BC",
     "featured": true
   },
-  "/gallery/ppf/03-ford-mustang-shelby-gt500-ppf-hood-detail.jpg": {
+  "/gallery/ppf/02-audi-rs3-full-ppf-fender-install.jpg": {
+    "title": "Audi RS3 · Full PPF Install",
+    "caption": "Squeegeeing film around the front fender.",
+    "alt": "Installer squeegeeing paint protection film around the front fender of a grey Audi RS3 at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/03-audi-rs3-full-ppf.jpg": {
+    "title": "Audi RS3 · Full PPF",
+    "caption": "Full-body paint protection film, outside the shop.",
+    "alt": "Grey Audi RS3 sedan in full-body paint protection film parked outside the Paddock Pro shop in Langley, BC",
+    "featured": true
+  },
+  "/gallery/ppf/04-ford-mustang-shelby-gt500-ppf-install.jpg": {
+    "title": "Shelby GT500 · PPF Install",
+    "caption": "Laying film over the front fender.",
+    "alt": "Installer squeegeeing paint protection film onto the front fender of a blue Ford Mustang Shelby GT500 at Paddock Pro in Langley, BC"
+  },
+  "/gallery/ppf/05-ford-mustang-shelby-gt500-ppf-hood-detail.jpg": {
     "title": "Shelby GT500 · Hood Detail",
     "caption": "Film wrapped around the vented hood and stripes.",
     "alt": "Close-up of the vented hood and white stripes of a blue Shelby GT500 under paint protection film at Paddock Pro in Langley, BC"
   },
-  "/gallery/ppf/04-ford-mustang-shelby-gt500-ppf-front.jpg": {
+  "/gallery/ppf/06-ford-mustang-shelby-gt500-ppf-front.jpg": {
     "title": "Shelby GT500 · Front End",
     "caption": "The full front in clear film.",
     "alt": "Front three-quarter view of a blue Ford Mustang Shelby GT500 with a full front of paint protection film at Paddock Pro in Langley, BC"
   },
-  "/gallery/ppf/05-audi-rs3-ppf-front-install.jpg": {
+  "/gallery/ppf/07-audi-rs3-ppf-front-install.jpg": {
     "title": "Audi RS3 · PPF Install",
     "caption": "Two installers laying film across the front end.",
     "alt": "Two installers fitting paint protection film over the hood and headlights of a grey Audi RS3 at Paddock Pro in Langley, BC"
   },
-  "/gallery/ppf/06-audi-rs3-ppf-door-install.jpg": {
+  "/gallery/ppf/08-audi-rs3-ppf-door-install.jpg": {
     "title": "Audi RS3 · Door Panel",
     "caption": "Squeegeeing film across the door.",
     "alt": "Installer squeegeeing paint protection film onto the door of a grey Audi RS3 at Paddock Pro in Langley, BC"

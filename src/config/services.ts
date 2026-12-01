@@ -105,7 +105,7 @@ export const services: Service[] = [
       "Self-healing paint protection film in partial front, full front, track and full-body coverage. Computer-cut patterns with wrapped edges to guard against stone chips and road rash.",
     galleryCategory: "ppf",
     image: {
-      src: "/gallery/ppf/04-ford-mustang-shelby-gt500-ppf-front.jpg",
+      src: "/gallery/ppf/06-ford-mustang-shelby-gt500-ppf-front.jpg",
       alt: "Front three-quarter view of a blue Ford Mustang Shelby GT500 with a full front of paint protection film",
       position: "center 60%",
     },
