@@ -32,9 +32,10 @@ export const site = {
   // ── Contact ────────────────────────────────────────────────────────────────
   phone: "(778) 366-2258",
   phoneHref: "tel:+17783662258",
-  email: "info@paddockpro.ca", // ⛔ TODO confirm the address the shop actually reads
-  quoteInbox: "info@paddockpro.ca", // ⛔ TODO where quote requests should land
-  fromEmail: "Paddock Pro <quotes@paddockpro.ca>", // ⛔ TODO must be on the Resend-verified domain
+  email: "admin@paddockpro.ca", // shown on the site; customer replies to the confirmation email land here
+  quoteInbox: "admin@paddockpro.ca", // where quote requests are delivered
+  /** Sender for the quote emails. Must be on the Resend-verified domain, mail.paddockpro.ca. */
+  fromEmail: "Paddock Pro <no-reply@mail.paddockpro.ca>",
 
   /**
    * Cloudflare Turnstile site key for the quote form. Public by design (it is
